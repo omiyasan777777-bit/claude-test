@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>特典3：売れやすいジャンル選定ガイド</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+      background: #faf5ff;
+      color: #333;
+      line-height: 1.7;
+    }
+    .hero {
+      background: linear-gradient(135deg, #4a1942 0%, #8b2fc9 50%, #c471ed 100%);
+      color: #fff;
+      padding: 60px 20px;
+      text-align: center;
+    }
+    .hero .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.4);
+      color: #fff;
+      font-size: 13px;
+      font-weight: bold;
+      padding: 4px 16px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      letter-spacing: 1px;
+    }
+    .hero h1 {
+      font-size: clamp(22px, 5vw, 34px);
+      font-weight: bold;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+    .hero p { font-size: 15px; opacity: 0.9; }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 16px 60px;
+    }
+    .intro-box {
+      background: #fff;
+      border-left: 5px solid #8b2fc9;
+      border-radius: 0 8px 8px 0;
+      padding: 18px 22px;
+      margin-bottom: 32px;
+      font-size: 14px;
+      color: #555;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    /* 月選択タブ */
+    .month-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 28px;
+    }
+    .month-tab {
+      padding: 7px 14px;
+      border-radius: 20px;
+      border: 2px solid #ddd;
+      background: #fff;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #666;
+    }
+    .month-tab:hover { border-color: #8b2fc9; color: #8b2fc9; }
+    .month-tab.active { background: #8b2fc9; border-color: #8b2fc9; color: #fff; }
+
+    /* メインテーブル */
+    .genre-table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+      margin-bottom: 40px;
+    }
+    .genre-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+      font-size: 14px;
+      background: #fff;
+    }
+    .genre-table thead tr {
+      background: linear-gradient(90deg, #4a1942, #8b2fc9);
+      color: #fff;
+    }
+    .genre-table thead th {
+      padding: 12px 16px;
+      text-align: left;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+    .genre-table tbody tr:nth-child(even) { background: #faf5ff; }
+    .genre-table tbody tr:hover { background: #f0e6ff; }
+    .genre-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #ede0f7;
+      vertical-align: top;
+    }
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-weight: bold;
+      font-size: 13px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .rank-1 { background: #f39c12; }
+    .rank-2 { background: #95a5a6; }
+    .rank-3 { background: #cd6133; }
+    .rank-other { background: #8b2fc9; }
+
+    .temp-tag {
+      display: inline-block;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-weight: bold;
+      margin-left: 4px;
+    }
+    .temp-hot { background: #fde3d3; color: #c0392b; }
+    .temp-warm { background: #fef9e7; color: #d68910; }
+    .temp-cold { background: #d6eaf8; color: #2471a3; }
+
+    /* カテゴリ別早見表 */
+    .category-section { margin-bottom: 40px; }
+    .category-title {
+      font-size: 18px;
+      font-weight: bold;
+      color: #4a1942;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #8b2fc9;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .cat-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      border-top: 4px solid;
+    }
+    .cat-card.fashion { border-color: #e91e63; }
+    .cat-card.interior { border-color: #ff9800; }
+    .cat-card.food { border-color: #4caf50; }
+    .cat-card.beauty { border-color: #e91e63; }
+    .cat-card.outdoor { border-color: #2196f3; }
+    .cat-card.baby { border-color: #9c27b0; }
+    .cat-card.kitchen { border-color: #ff5722; }
+    .cat-card.health { border-color: #00bcd4; }
+    .cat-card .cat-name {
+      font-weight: bold;
+      font-size: 15px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cat-card .months-row {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .month-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: bold;
+      border: 2px solid #eee;
+      color: #aaa;
+    }
+    .month-dot.peak { background: #8b2fc9; border-color: #8b2fc9; color: #fff; }
+    .month-dot.good { background: #c471ed; border-color: #c471ed; color: #fff; }
+    .cat-card .tip {
+      font-size: 12px;
+      color: #777;
+      line-height: 1.6;
+      border-top: 1px solid #f0f0f0;
+      padding-top: 8px;
+      margin-top: 4px;
+    }
+
+    /* ポイント説明 */
+    .legend {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #666;
+    }
+    .legend-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+    }
+    .legend-dot.peak { background: #8b2fc9; }
+    .legend-dot.good { background: #c471ed; }
+    .legend-dot.low  { background: #eee; border: 1px solid #ccc; }
+
+    /* ポイント解説ボックス */
+    .point-box {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 28px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    }
+    .point-box h3 { font-size: 15px; color: #4a1942; margin-bottom: 12px; }
+    .point-box ul { list-style: none; }
+    .point-box ul li {
+      font-size: 13px;
+      color: #555;
+      padding: 6px 0;
+      border-bottom: 1px solid #f5f0ff;
+      display: flex;
+      gap: 10px;
+    }
+    .point-box ul li:last-child { border-bottom: none; }
+    .point-box ul li .icon { flex-shrink: 0; font-size: 16px; }
+
+    footer {
+      text-align: center;
+      color: #aaa;
+      font-size: 12px;
+      padding: 30px 20px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="badge">特典 3</div>
+  <h1>売れやすいジャンル選定ガイド</h1>
+  <p>月別・カテゴリ別の季節×売れやすさ早見表。商品選定の迷いをゼロにします。</p>
+</div>
+
+<div class="container">
+
+  <div class="intro-box">
+    📌 このガイドは、楽天ROOMで投稿するジャンルを選ぶときの判断基準として使います。「今月は何を投稿すればいい？」という迷いをなくし、タイムリーな商品選定を可能にします。
+  </div>
+
+  <!-- 月別ランキング表 -->
+  <h2 style="font-size:18px;font-weight:bold;color:#4a1942;margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid #8b2fc9;">📅 月別おすすめジャンルランキング</h2>
+
+  <div class="month-tabs" id="monthTabs"></div>
+
+  <div class="genre-table-wrap">
+    <table class="genre-table" id="genreTable">
+      <thead>
+        <tr>
+          <th>順位</th>
+          <th>ジャンル</th>
+          <th>売れる理由・シーン</th>
+          <th>おすすめ価格帯</th>
+          <th>難易度</th>
+        </tr>
+      </thead>
+      <tbody id="genreTableBody"></tbody>
+    </table>
+  </div>
+
+  <!-- カテゴリ別早見表 -->
+  <div class="category-section">
+    <div class="category-title">📊 カテゴリ別 月間パフォーマンス早見表</div>
+
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot peak"></div>最盛期（強く推奨）</div>
+      <div class="legend-item"><div class="legend-dot good"></div>好調期（推奨）</div>
+      <div class="legend-item"><div class="legend-dot low"></div>通常期</div>
+    </div>
+
+    <div class="category-grid" id="categoryGrid"></div>
+  </div>
+
+  <!-- 使い方ポイント -->
+  <div class="point-box">
+    <h3>📌 ジャンル選定の3つのポイント</h3>
+    <ul>
+      <li>
+        <span class="icon">📆</span>
+        <span><strong>1〜2ヶ月先読み：</strong>季節商品は購入検討期間があるため、シーズン開始の1〜2ヶ月前から投稿すると最盛期に成果が出やすい。</span>
+      </li>
+      <li>
+        <span class="icon">🎁</span>
+        <span><strong>ギフトシーズンを狙う：</strong>母の日（5月）・父の日（6月）・敬老の日（9月）・クリスマス（12月）・誕生日ギフトは通年で高クリック率。ギフト需要を意識したキャプションが効果的。</span>
+      </li>
+      <li>
+        <span class="icon">🔄</span>
+        <span><strong>自分のジャンルと掛け合わせる：</strong>最盛期ジャンルでも、自分の得意ジャンルと掛け合わせることでオリジナルの切り口が生まれ、埋もれにくい投稿になる。</span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="point-box">
+    <h3>💡 楽天ROOMで特に強い商品の特徴</h3>
+    <ul>
+      <li>
+        <span class="icon">⭐</span>
+        <span><strong>楽天市場限定・楽天ブランド品：</strong>楽天ROOMからの購入で更にお得になる商品はコンバージョン率が上がりやすい。</span>
+      </li>
+      <li>
+        <span class="icon">💰</span>
+        <span><strong>SPU・ポイントアップ期間：</strong>お買い物マラソン・スーパーSALE期間中は通常の3〜5倍のクリック数が見込める。投稿数を増やすチャンス。</span>
+      </li>
+      <li>
+        <span class="icon">📸</span>
+        <span><strong>見た目で伝わる商品：</strong>食品・ファッション・インテリアなど、ビジュアルインパクトがある商品はSNS的な拡散につながりやすい。</span>
+      </li>
+    </ul>
+  </div>
+
+</div>
+
+<footer>特典3：売れやすいジャンル選定ガイド ／ {ブランド名}</footer>
+
+<script>
+const MONTH_DATA = {
+  1:  [
+    { genre:'防寒・暖房グッズ', reason:'冬の最盛期。電気毛布・ルームウェアが人気', price:'3,000〜15,000円', level:'★☆☆' },
+    { genre:'新年・初売り雑貨', reason:'お正月需要。縁起物・新生活準備', price:'1,000〜8,000円', level:'★★☆' },
+    { genre:'ダイエット・健康', reason:'年始の「今年こそ」需要が急増', price:'3,000〜20,000円', level:'★★★' },
+    { genre:'収納・整理グッズ', reason:'新年の片付け需要。断捨離・整理整頓', price:'2,000〜10,000円', level:'★☆☆' },
+    { genre:'スキンケア', reason:'乾燥シーズン。冬向け保湿アイテム', price:'2,000〜12,000円', level:'★★☆' },
+  ],
+  2:  [
+    { genre:'バレンタイン関連', reason:'チョコ・ギフト・スイーツ需要が最高潮', price:'1,500〜8,000円', level:'★☆☆' },
+    { genre:'防寒・暖房グッズ', reason:'冬の終盤。アウターのクリアランスも', price:'5,000〜20,000円', level:'★☆☆' },
+    { genre:'春のプレ需要', reason:'春物ファッションの先取り購入が増加', price:'5,000〜25,000円', level:'★★☆' },
+    { genre:'キッチン用品', reason:'鍋料理シーズン終盤。卒業祝い準備', price:'3,000〜15,000円', level:'★☆☆' },
+    { genre:'スキンケア・化粧品', reason:'春のスキンケア切り替え準備', price:'2,000〜15,000円', level:'★★☆' },
+  ],
+  3:  [
+    { genre:'春ファッション', reason:'新生活・卒入学で春物需要が急増', price:'5,000〜30,000円', level:'★☆☆' },
+    { genre:'花見グッズ', reason:'ピクニック・アウトドア用品が人気', price:'2,000〜12,000円', level:'★★☆' },
+    { genre:'新生活インテリア', reason:'引越し・新居準備の需要が最大化', price:'5,000〜50,000円', level:'★★☆' },
+    { genre:'スキンケア（UV）', reason:'花粉・UV対策商品が急上昇', price:'2,000〜10,000円', level:'★☆☆' },
+    { genre:'ランドセル・文具', reason:'入学・入学祝いのプレゼント需要', price:'5,000〜80,000円', level:'★★★' },
+  ],
+  4:  [
+    { genre:'春アウトドア', reason:'行楽シーズン開始。レジャー用品好調', price:'3,000〜20,000円', level:'★☆☆' },
+    { genre:'GWプレ', reason:'GW旅行・行楽の準備購入が増加', price:'5,000〜30,000円', level:'★★☆' },
+    { genre:'新生活グッズ', reason:'4月から始まる人の生活用品', price:'3,000〜20,000円', level:'★☆☆' },
+    { genre:'UV・日焼け止め', reason:'紫外線対策シーズン本格化', price:'1,500〜6,000円', level:'★☆☆' },
+    { genre:'ガーデニング', reason:'春の園芸・植物系人気が最高潮', price:'2,000〜15,000円', level:'★★☆' },
+  ],
+  5:  [
+    { genre:'母の日ギフト', reason:'5月の最大イベント。ギフト需要が爆増', price:'3,000〜15,000円', level:'★☆☆' },
+    { genre:'初夏ファッション', reason:'GW明けに夏物を探す行動が増える', price:'5,000〜25,000円', level:'★☆☆' },
+    { genre:'アウトドア・BBQ', reason:'行楽シーズン最盛期', price:'3,000〜30,000円', level:'★☆☆' },
+    { genre:'スポーツ・フィットネス', reason:'夏に向けたボディメイク需要', price:'5,000〜30,000円', level:'★★☆' },
+    { genre:'エアコン・冷感グッズ', reason:'初夏の暑さ対策先取りが始まる', price:'3,000〜80,000円', level:'★★☆' },
+  ],
+  6:  [
+    { genre:'父の日ギフト', reason:'6月の主要イベント。実用品・食品が人気', price:'3,000〜15,000円', level:'★☆☆' },
+    { genre:'梅雨対策グッズ', reason:'雨具・除湿・カビ防止用品の需要増', price:'2,000〜15,000円', level:'★☆☆' },
+    { genre:'夏ファッション', reason:'本格的な夏物への切り替え時期', price:'3,000〜20,000円', level:'★☆☆' },
+    { genre:'水着・プール用品', reason:'夏休み・海水浴の準備購入が増加', price:'3,000〜15,000円', level:'★★☆' },
+    { genre:'冷感・冷却グッズ', reason:'本格的な暑さ対策需要の始まり', price:'1,000〜8,000円', level:'★☆☆' },
+  ],
+  7:  [
+    { genre:'夏アウトドア・水辺', reason:'海・プール・BBQ最盛期。グッズ需要増', price:'3,000〜25,000円', level:'★☆☆' },
+    { genre:'冷感・暑さ対策', reason:'猛暑対策グッズが最も売れる時期', price:'1,000〜15,000円', level:'★☆☆' },
+    { genre:'夏ファッション', reason:'お盆前の夏物クリアランス・補充', price:'3,000〜15,000円', level:'★☆☆' },
+    { genre:'夏スキンケア', reason:'日焼け後ケア・あせも対策', price:'1,500〜8,000円', level:'★☆☆' },
+    { genre:'お中元・ギフト食品', reason:'お中元シーズン最盛期', price:'3,000〜10,000円', level:'★★☆' },
+  ],
+  8:  [
+    { genre:'お盆・帰省グッズ', reason:'帰省・旅行準備。実家へのお土産需要', price:'3,000〜15,000円', level:'★★☆' },
+    { genre:'残暑対策グッズ', reason:'夏の終わりにかけての冷感・涼感グッズ', price:'1,000〜10,000円', level:'★☆☆' },
+    { genre:'秋冬先取りファッション', reason:'8月中旬から秋物を探す行動が始まる', price:'10,000〜40,000円', level:'★★☆' },
+    { genre:'ダイエット・フィットネス', reason:'夏ダイエットの継続・秋に向けた体づくり', price:'5,000〜30,000円', level:'★★☆' },
+    { genre:'新学期・文具', reason:'9月からの新学期準備', price:'1,000〜8,000円', level:'★☆☆' },
+  ],
+  9:  [
+    { genre:'秋ファッション', reason:'秋物シーズン本格開始', price:'8,000〜40,000円', level:'★☆☆' },
+    { genre:'敬老の日ギフト', reason:'9月の主要イベント。老親へのプレゼント', price:'3,000〜15,000円', level:'★☆☆' },
+    { genre:'読書・インドアグッズ', reason:'秋の室内活動が増え始める', price:'2,000〜15,000円', level:'★★☆' },
+    { genre:'アウトドア（秋）', reason:'秋キャンプ・紅葉狩りの行楽需要', price:'5,000〜30,000円', level:'★☆☆' },
+    { genre:'スポーツ・運動', reason:'涼しくなり運動を始める人が増える', price:'5,000〜30,000円', level:'★★☆' },
+  ],
+  10: [
+    { genre:'秋冬ファッション', reason:'本格的な秋物・冬物への切り替え', price:'10,000〜50,000円', level:'★☆☆' },
+    { genre:'ハロウィングッズ', reason:'ハロウィン需要は10月に集中', price:'2,000〜15,000円', level:'★★☆' },
+    { genre:'食欲の秋グルメ', reason:'食品・スイーツ・鍋具材の需要増', price:'2,000〜10,000円', level:'★☆☆' },
+    { genre:'暖房・冬支度', reason:'防寒グッズ・電気毛布の先取りが始まる', price:'5,000〜30,000円', level:'★★☆' },
+    { genre:'スキンケア（乾燥対策）', reason:'乾燥シーズン開始で保湿需要増', price:'2,000〜12,000円', level:'★☆☆' },
+  ],
+  11: [
+    { genre:'防寒・暖房グッズ', reason:'冬本番。電気毛布・ヒーター最盛期', price:'5,000〜30,000円', level:'★☆☆' },
+    { genre:'クリスマスギフト先取り', reason:'11月中旬からクリスマス準備が活発化', price:'3,000〜30,000円', level:'★☆☆' },
+    { genre:'鍋・グルメ', reason:'鍋シーズン本番。土鍋・鍋具材が人気', price:'2,000〜15,000円', level:'★☆☆' },
+    { genre:'スキンケア・美容家電', reason:'乾燥・冬の美容需要が最高潮', price:'5,000〜50,000円', level:'★☆☆' },
+    { genre:'年末掃除グッズ', reason:'大掃除の準備が始まる', price:'3,000〜20,000円', level:'★★☆' },
+  ],
+  12: [
+    { genre:'クリスマスギフト', reason:'年間最大イベント。プレゼント需要が爆増', price:'3,000〜50,000円', level:'★☆☆' },
+    { genre:'お歳暮・贈り物食品', reason:'お歳暮・年末ギフト需要が最高潮', price:'3,000〜15,000円', level:'★☆☆' },
+    { genre:'年末年始準備', reason:'大掃除・おせち・正月飾り需要', price:'3,000〜20,000円', level:'★★☆' },
+    { genre:'冬ファッション・アウター', reason:'本格的な冬物購入のラストチャンス', price:'10,000〜60,000円', level:'★☆☆' },
+    { genre:'来年の手帳・文具', reason:'翌年の手帳・ダイアリー需要', price:'1,500〜8,000円', level:'★★☆' },
+  ],
+};
+
+const CATEGORY_DATA = [
+  {
+    name:'ファッション', icon:'👗', cls:'fashion',
+    peak:[3,4,9,10,11,12], good:[1,2,5,6,7,8],
+    tip:'季節の変わり目（2〜3月・8〜9月）と年末年始が最盛期。トレンドワードとの掛け合わせが強い。'
+  },
+  {
+    name:'インテリア・家具', icon:'🛋️', cls:'interior',
+    peak:[3,4,9,10], good:[1,2,11,12],
+    tip:'新生活（3〜4月）と模様替え（9〜10月）が二大最盛期。「〇畳のお部屋に合う」など具体的な状況説明が有効。'
+  },
+  {
+    name:'食品・グルメ', icon:'🍱', cls:'food',
+    peak:[5,6,7,11,12], good:[1,2,9,10],
+    tip:'ギフト需要（母の日・お中元・お歳暮）と季節食（鍋・BBQ）が強い。楽天の食品は口コミ数が多く信頼感が高い。'
+  },
+  {
+    name:'スキンケア・美容', icon:'✨', cls:'beauty',
+    peak:[1,2,10,11,12], good:[3,4,5,6],
+    tip:'乾燥シーズン（秋冬）と春の切り替えシーズンが強い。「使ってみた」体験談スタイルのキャプションが最もクリックされる。'
+  },
+  {
+    name:'アウトドア・スポーツ', icon:'🏕️', cls:'outdoor',
+    peak:[4,5,6,7,9,10], good:[3,8],
+    tip:'春キャンプ（4〜5月）と秋キャンプ（9〜10月）の二大シーズン。夏の海・プール用品（6〜7月）も好調。'
+  },
+  {
+    name:'ベビー・キッズ', icon:'👶', cls:'baby',
+    peak:[2,3,8,9], good:[1,4,12],
+    tip:'入園入学（2〜3月）と新学期（8〜9月）が強い。ギフト需要も通年で安定。「ママ目線」のキャプションが響く。'
+  },
+  {
+    name:'キッチン用品', icon:'🍳', cls:'kitchen',
+    peak:[10,11,12,1,2], good:[3,4,5],
+    tip:'鍋・煮込み料理シーズン（秋冬）が最盛期。結婚祝い・引越し祝いのギフト需要は通年で強い。'
+  },
+  {
+    name:'健康・ダイエット', icon:'💪', cls:'health',
+    peak:[1,5,6,9], good:[2,3,7,8],
+    tip:'年始（1月）と夏前（5〜6月）の「始める需要」が2大ピーク。継続系の器具よりもガジェット系が売れやすい。'
+  },
+];
+
+// 月タブ描画
+const tabs = document.getElementById('monthTabs');
+for (let m = 1; m <= 12; m++) {
+  const btn = document.createElement('button');
+  btn.className = 'month-tab' + (m === new Date().getMonth()+1 ? ' active' : '');
+  btn.textContent = m + '月';
+  btn.onclick = () => { document.querySelectorAll('.month-tab').forEach(t=>t.classList.remove('active')); btn.classList.add('active'); renderTable(m); };
+  tabs.appendChild(btn);
+}
+
+function renderTable(month) {
+  const rows = MONTH_DATA[month] || [];
+  const tbody = document.getElementById('genreTableBody');
+  tbody.innerHTML = rows.map((r, i) => {
+    const rankClass = ['rank-1','rank-2','rank-3'][i] || 'rank-other';
+    return `<tr>
+      <td><span class="rank-badge ${rankClass}">${i+1}</span></td>
+      <td><strong>${r.genre}</strong></td>
+      <td>${r.reason}</td>
+      <td>${r.price}</td>
+      <td>${r.level}</td>
+    </tr>`;
+  }).join('');
+}
+renderTable(new Date().getMonth()+1);
+
+// カテゴリグリッド描画
+const grid = document.getElementById('categoryGrid');
+CATEGORY_DATA.forEach(cat => {
+  const months = Array.from({length:12},(_,i)=>i+1).map(m=>{
+    const cls = cat.peak.includes(m) ? 'peak' : cat.good.includes(m) ? 'good' : '';
+    return `<div class="month-dot ${cls}">${m}</div>`;
+  }).join('');
+  grid.innerHTML += `
+    <div class="cat-card ${cat.cls}">
+      <div class="cat-name">${cat.icon} ${cat.name}</div>
+      <div class="months-row">${months}</div>
+      <div class="tip">${cat.tip}</div>
+    </div>`;
+});
+</script>
+
+</body>
+</html>

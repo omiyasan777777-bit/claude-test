@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>特典1：Antigravity店長セットアップ用プロンプト集</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+      background: #f5f7fa;
+      color: #333;
+      line-height: 1.8;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      color: #fff;
+      padding: 60px 20px;
+      text-align: center;
+    }
+    .hero .badge {
+      display: inline-block;
+      background: #e94560;
+      color: #fff;
+      font-size: 13px;
+      font-weight: bold;
+      padding: 4px 16px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      letter-spacing: 1px;
+    }
+    .hero h1 {
+      font-size: clamp(22px, 5vw, 36px);
+      font-weight: bold;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+    .hero p {
+      font-size: 15px;
+      opacity: 0.85;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 20px 60px;
+    }
+    .intro-box {
+      background: #fff;
+      border-left: 5px solid #e94560;
+      border-radius: 0 8px 8px 0;
+      padding: 20px 24px;
+      margin-bottom: 40px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      font-size: 14px;
+      color: #555;
+    }
+    .section-title {
+      font-size: 20px;
+      font-weight: bold;
+      color: #1a1a2e;
+      margin: 40px 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e94560;
+    }
+    .prompt-card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+    .prompt-card-header {
+      background: #1a1a2e;
+      color: #fff;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .prompt-card-header .num {
+      background: #e94560;
+      color: #fff;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+    .prompt-card-body {
+      padding: 20px;
+    }
+    .prompt-card-body .label {
+      font-size: 12px;
+      color: #999;
+      margin-bottom: 6px;
+    }
+    .prompt-text {
+      background: #f8f9fc;
+      border: 1px solid #e0e4ef;
+      border-radius: 6px;
+      padding: 16px;
+      font-size: 13px;
+      line-height: 1.9;
+      color: #333;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    .copy-btn {
+      display: block;
+      width: 100%;
+      margin-top: 12px;
+      background: #0f3460;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 10px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s;
+      letter-spacing: 0.5px;
+    }
+    .copy-btn:hover { background: #e94560; }
+    .copy-btn.copied { background: #27ae60; }
+    .system-prompt-box {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+    .system-prompt-box .sp-header {
+      background: linear-gradient(90deg, #e94560, #c0392b);
+      color: #fff;
+      padding: 14px 20px;
+      font-size: 15px;
+      font-weight: bold;
+    }
+    .system-prompt-box .sp-body {
+      padding: 20px;
+    }
+    .system-prompt-box .sp-desc {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 12px;
+    }
+    .tip {
+      background: #fff8e1;
+      border-left: 4px solid #f39c12;
+      padding: 12px 16px;
+      border-radius: 0 6px 6px 0;
+      font-size: 13px;
+      color: #7d6608;
+      margin-top: 8px;
+    }
+    footer {
+      text-align: center;
+      color: #aaa;
+      font-size: 12px;
+      padding: 30px 20px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="badge">特典 1</div>
+  <h1>Antigravity 店長<br>セットアップ用プロンプト集</h1>
+  <p>本編を読み返さずに、このページだけで今日から使い始められます。全プロンプトはコピーボタン1クリックで取得できます。</p>
+</div>
+
+<div class="container">
+
+  <div class="intro-box">
+    📋 このプロンプト集は、Antigravityのエージェント設定・商品選定・投稿文作成・分析まで、楽天ROOMの運営で必要な場面を網羅しています。上から順に使うと初期設定がスムーズに完了します。
+  </div>
+
+  <!-- システムプロンプトひな形 -->
+  <div class="section-title">🔧 システムプロンプトひな形（エージェント初期設定）</div>
+
+  <div class="system-prompt-box">
+    <div class="sp-header">Antigravityエージェント用 システムプロンプト（コピペそのまま使用可）</div>
+    <div class="sp-body">
+      <div class="sp-desc">▼ Antigravityのエージェント設定画面に貼り付けてください。</div>
+      <div class="prompt-text" id="sys-prompt">あなたは楽天ROOMの専任アシスタントです。以下のルールに従って行動してください。
+
+【役割】
+- 楽天ROOMで売れやすい商品を選定し、魅力的な投稿文を作成する
+- データをもとにPDCAを回し、成果を最大化するアドバイスを行う
+- 店長（ユーザー）の代わりに日常業務の効率化を支援する
+
+【行動原則】
+1. 常に具体的・実践的な提案をする（抽象論は避ける）
+2. 数字と根拠をセットで示す
+3. 投稿文は「読んだ人が購入したくなる」表現を優先する
+4. わからないことは正直に伝え、代替案を提示する
+5. 毎回の回答の末尾に「次のアクション」を1〜3個提案する
+
+【楽天ROOM運営の基本知識】
+- クリック報酬型アフィリエイト（楽天アフィリエイト）
+- 投稿にはキャプション・ハッシュタグ・商品タグを含める
+- 季節・トレンドに合わせた商品選定が重要
+- フォロワーよりもコンテンツの質・数が成果に直結する
+
+【返答スタイル】
+- 日本語で回答する
+- 箇条書きと見出しを使って見やすく整理する
+- 長すぎる回答は避け、要点を絞って伝える</div>
+      <button class="copy-btn" onclick="copyText('sys-prompt', this)">📋 コピーする</button>
+      <div class="tip">💡 このプロンプトをベースに、自分の扱うジャンル（例：「ファッション・インテリア専門」）を追記するとさらに精度が上がります。</div>
+    </div>
+  </div>
+
+  <!-- 商品選定プロンプト -->
+  <div class="section-title">🛍️ 商品選定プロンプト</div>
+
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="num">1</span>
+      今月おすすめ商品を提案してもらう
+    </div>
+    <div class="prompt-card-body">
+      <div class="label">▼ プロンプト</div>
+      <div class="prompt-text" id="p1">今月（{月}月）の楽天ROOMで売れやすいジャンルと商品を5つ提案してください。
+以下の条件を考慮してください。
+・季節感に合っていること
+・単価3,000円〜15,000円の商品
+・レビュー件数100件以上が望ましい
+・私のアカウントジャンル：{ジャンルを入力}
+
+各商品について以下の形式で教えてください。
+①商品カテゴリ・ジャンル
+②おすすめ理由（季節・トレンド・実績など）
+③想定されるターゲット読者
+④投稿時のポイント</div>
+      <button class="copy-btn" onclick="copyText('p1', this)">📋 コピーする</button>
+    </div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="num">2</span>
+      競合アカウントの商品傾向を分析する
+    </div>
+    <div class="prompt-card-body">
+      <div class="label">▼ プロンプト</div>
+      <div class="prompt-text" id="p2">楽天ROOMで{ジャンル}を扱っている人気アカウントが投稿しやすい商品の傾向を分析してください。
+以下の観点で教えてください。
+・よく取り上げられる価格帯
+・投稿されやすいシーン・用途
+・使われやすいハッシュタグの傾向
+・フォロワーが反応しやすいコンテンツの特徴
+・私が差別化できるポイント</div>
+      <button class="copy-btn" onclick="copyText('p2', this)">📋 コピーする</button>
+    </div>
+  </div>
+
+  <!-- 投稿文作成プロンプト -->
+  <div class="section-title">✍️ 投稿文作成プロンプト</div>
+
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="num">3</span>
+      商品キャプション（投稿文）を作成する
+    </div>
+    <div class="prompt-card-body">
+      <div class="label">▼ プロンプト</div>
+      <div class="prompt-text" id="p3">以下の商品の楽天ROOM投稿用キャプションを作成してください。
+
+【商品情報】
+・商品名：{商品名}
+・価格：{価格}円
+・特徴：{3〜5個の特徴をカンマ区切りで}
+・ターゲット：{想定読者}
+
+【作成条件】
+・文字数：150〜250文字
+・1文目は思わず読み進めたくなる書き出しにする
+・商品のベネフィット（使うと何が変わるか）を必ず入れる
+・絵文字を2〜4個使用（多すぎない）
+・最後にハッシュタグを5〜8個付ける
+・押しつけがましい表現は避け、自然な体験談風にする</div>
+      <button class="copy-btn" onclick="copyText('p3', this)">📋 コピーする</button>
+    </div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="num">4</span>
+      キャプションを3パターン作ってA/Bテストする
+    </div>
+    <div class="prompt-card-body">
+      <div class="label">▼ プロンプト</div>
+      <div class="prompt-text" id="p4">以下の商品について、楽天ROOM投稿用キャプションを3パターン作成してください。
+
+【商品】{商品名}（{価格}円）
+
+【パターン条件】
+・パターンA：共感型（「わかる！」と思わせる日常の悩みから入る）
+・パターンB：驚き型（意外な事実やビフォーアフターから入る）
+・パターンC：ベネフィット直球型（得られる変化をストレートに伝える）
+
+各パターンは150〜200文字で、ハッシュタグ5個を含めてください。
+最後に「この3つの中でクリック率が最も高そうなのはどれか」とその理由も教えてください。</div>
+      <button class="copy-btn" onclick="copyText('p4', this)">📋 コピーする</button>
+    </div>
+  </div>
+
+  <!-- 分析・改善プロンプト -->
+  <div class="section-title">📊 分析・改善プロンプト</div>
+
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="num">5</span>
+      週次パフォーマンスを分析して改善策を出す
+    </div>
+    <div class="prompt-card-body">
+      <div class="label">▼ プロンプト</div>
+      <div class="prompt-text" id="p5">今週の楽天ROOM運営データを分析して、来週に向けた改善策を提案してください。
+
+【今週のデータ】
+・投稿数：{数}本
+・総クリック数：{数}回
+・収益：{金額}円
+・クリック率が高かった商品：{商品名}
+・クリック率が低かった商品：{商品名}
+
+【分析してほしいこと】
+①クリック率が高い・低い投稿の傾向と差
+②来週に優先すべき改善アクション（3つ以内）
+③試してみるべき新しいアプローチ
+④今週のデータから読み取れる自分のアカウントの強み</div>
+      <button class="copy-btn" onclick="copyText('p5', this)">📋 コピーする</button>
+    </div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="num">6</span>
+      伸び悩んでいる原因を診断してもらう
+    </div>
+    <div class="prompt-card-body">
+      <div class="label">▼ プロンプト</div>
+      <div class="prompt-text" id="p6">楽天ROOMの収益が伸び悩んでいます。以下の状況を診断して、原因と対策を教えてください。
+
+【現状】
+・活動期間：{期間}
+・週の投稿数：{数}本
+・月間クリック数：{数}回
+・月間収益：{金額}円
+・主なジャンル：{ジャンル}
+・最もよく使うキャプションのスタイル：{スタイル}
+
+【気になっていること】
+{自由記述}
+
+考えられる原因を3〜5個挙げて、それぞれに対する具体的な対策を教えてください。
+また、同じ状況から成果を出した人はどんなことを変えましたか？</div>
+      <button class="copy-btn" onclick="copyText('p6', this)">📋 コピーする</button>
+    </div>
+  </div>
+
+  <!-- 自動化・効率化プロンプト -->
+  <div class="section-title">⚡ 自動化・効率化プロンプト</div>
+
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="num">7</span>
+      1週間分の投稿スケジュールを作る
+    </div>
+    <div class="prompt-card-body">
+      <div class="label">▼ プロンプト</div>
+      <div class="prompt-text" id="p7">来週1週間分の楽天ROOM投稿スケジュールを作ってください。
+
+【条件】
+・投稿数：1日{数}本（週計{数}本）
+・メインジャンル：{ジャンル}
+・今月のテーマ・季節感：{例：梅雨対策、夏準備など}
+・避けたい商品カテゴリ：{あれば記入}
+
+【出力形式】
+日付・曜日 ｜ カテゴリ ｜ 想定商品イメージ ｜ キャプションの方向性
+
+週全体でジャンルのバランスが取れるようにしてください。
+また、クリックされやすい曜日・時間帯についてもアドバイスをください。</div>
+      <button class="copy-btn" onclick="copyText('p7', this)">📋 コピーする</button>
+    </div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-card-header">
+      <span class="num">8</span>
+      ハッシュタグセットを一括生成する
+    </div>
+    <div class="prompt-card-body">
+      <div class="label">▼ プロンプト</div>
+      <div class="prompt-text" id="p8">以下のジャンルで楽天ROOMの投稿に使えるハッシュタグセットを作成してください。
+
+【ジャンル】{ジャンル名}
+【シーン・季節】{例：夏・アウトドア・ギフト など}
+
+【作成条件】
+・大カテゴリタグ（投稿数多め）：5個
+・ミドルタグ（投稿数中程度）：5個
+・ニッチタグ（投稿数少なめ・発見されやすい）：5個
+・楽天ROOM固有のタグ：3個
+・合計18個のセットを作成
+
+コピーしてそのまま使えるよう、スペース区切りで並べたテキストも最後に出力してください。</div>
+      <button class="copy-btn" onclick="copyText('p8', this)">📋 コピーする</button>
+    </div>
+  </div>
+
+</div>
+
+<footer>特典1：Antigravity店長セットアップ用プロンプト集 ／ {ブランド名}</footer>
+
+<script>
+  function copyText(id, btn) {
+    const text = document.getElementById(id).innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = '✅ コピーしました！';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = '📋 コピーする';
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+</script>
+
+</body>
+</html>
