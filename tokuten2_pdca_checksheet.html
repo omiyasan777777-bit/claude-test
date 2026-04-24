@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>特典2：1日10分PDCAチェックシート</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+      background: #f0f4f8;
+      color: #333;
+      line-height: 1.7;
+    }
+    .hero {
+      background: linear-gradient(135deg, #134e5e 0%, #71b280 100%);
+      color: #fff;
+      padding: 60px 20px;
+      text-align: center;
+    }
+    .hero .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.25);
+      color: #fff;
+      font-size: 13px;
+      font-weight: bold;
+      padding: 4px 16px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      letter-spacing: 1px;
+      border: 1px solid rgba(255,255,255,0.4);
+    }
+    .hero h1 {
+      font-size: clamp(22px, 5vw, 34px);
+      font-weight: bold;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+    .hero p { font-size: 15px; opacity: 0.9; }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 40px 16px 60px;
+    }
+    .intro-box {
+      background: #fff;
+      border-left: 5px solid #71b280;
+      border-radius: 0 8px 8px 0;
+      padding: 18px 22px;
+      margin-bottom: 32px;
+      font-size: 14px;
+      color: #555;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    /* タイマー */
+    .timer-section {
+      background: #fff;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 28px;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    }
+    .timer-section h2 { font-size: 16px; color: #134e5e; margin-bottom: 16px; }
+    .timer-display {
+      font-size: 56px;
+      font-weight: bold;
+      color: #134e5e;
+      letter-spacing: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-buttons { margin-top: 16px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .timer-buttons button {
+      padding: 10px 24px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    #startBtn { background: #134e5e; color: #fff; }
+    #startBtn:hover { background: #0d3540; }
+    #resetBtn { background: #e0e4e8; color: #555; }
+    #resetBtn:hover { background: #c8cdd2; }
+
+    /* チェックシートカード */
+    .sheet-card {
+      background: #fff;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      overflow: hidden;
+    }
+    .sheet-card-header {
+      padding: 14px 20px;
+      font-weight: bold;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+    }
+    .sheet-card-header.plan   { background: #134e5e; }
+    .sheet-card-header.do     { background: #2980b9; }
+    .sheet-card-header.check  { background: #8e44ad; }
+    .sheet-card-header.act    { background: #e67e22; }
+    .sheet-card-header .step-badge {
+      background: rgba(255,255,255,0.2);
+      border-radius: 20px;
+      padding: 2px 10px;
+      font-size: 11px;
+      font-weight: bold;
+    }
+    .sheet-card-body { padding: 20px; }
+
+    /* 入力フォーム */
+    .field-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .field-label {
+      flex-shrink: 0;
+      width: 160px;
+      font-size: 13px;
+      color: #555;
+      padding-top: 8px;
+    }
+    .field-input {
+      flex: 1;
+      border: 1px solid #dde2ea;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      transition: border 0.2s;
+      background: #fafbfd;
+    }
+    .field-input:focus { outline: none; border-color: #71b280; background: #fff; }
+    .field-input[type="number"] { width: 100%; }
+
+    /* 数値比較表 */
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin-top: 4px;
+    }
+    .compare-table th {
+      background: #f0f4f8;
+      padding: 8px 12px;
+      text-align: center;
+      font-weight: bold;
+      color: #555;
+      border: 1px solid #dde2ea;
+    }
+    .compare-table td {
+      padding: 8px 12px;
+      border: 1px solid #dde2ea;
+      text-align: center;
+    }
+    .compare-table td input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      text-align: center;
+      font-size: 14px;
+      font-family: inherit;
+      padding: 0;
+    }
+    .compare-table td input:focus { outline: none; }
+    .compare-table .diff-cell { font-weight: bold; }
+    .diff-plus { color: #27ae60; }
+    .diff-minus { color: #e74c3c; }
+    .diff-zero { color: #999; }
+
+    /* チェックボックスリスト */
+    .checklist { list-style: none; }
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 14px;
+    }
+    .checklist li:last-child { border-bottom: none; }
+    .checklist li input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      cursor: pointer;
+      accent-color: #71b280;
+    }
+    .checklist li label {
+      cursor: pointer;
+      line-height: 1.6;
+    }
+    .checklist li.done label { text-decoration: line-through; color: #aaa; }
+
+    /* アクション入力 */
+    .action-input-list { list-style: none; counter-reset: action-counter; }
+    .action-input-list li {
+      counter-increment: action-counter;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .action-input-list li::before {
+      content: counter(action-counter);
+      background: #e67e22;
+      color: #fff;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+    .action-input-list li input {
+      flex: 1;
+      border: 1px solid #dde2ea;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #fafbfd;
+    }
+    .action-input-list li input:focus { outline: none; border-color: #e67e22; }
+
+    /* 保存・リセットボタン */
+    .save-area {
+      display: flex;
+      gap: 12px;
+      margin-top: 32px;
+      flex-wrap: wrap;
+    }
+    .btn-save {
+      flex: 1;
+      min-width: 140px;
+      padding: 14px;
+      background: #134e5e;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-save:hover { background: #0d3540; }
+    .btn-clear {
+      flex: 1;
+      min-width: 140px;
+      padding: 14px;
+      background: #e0e4e8;
+      color: #555;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-clear:hover { background: #c8cdd2; }
+    .save-msg {
+      display: none;
+      color: #27ae60;
+      font-size: 13px;
+      font-weight: bold;
+      align-self: center;
+    }
+
+    .date-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .date-header input[type="date"] {
+      border: 1px solid #dde2ea;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 15px;
+      font-family: inherit;
+      background: #fff;
+    }
+    .date-header input[type="date"]:focus { outline: none; border-color: #71b280; }
+    .date-header label { font-weight: bold; color: #555; font-size: 14px; }
+
+    footer {
+      text-align: center;
+      color: #aaa;
+      font-size: 12px;
+      padding: 30px 20px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="badge">特典 2</div>
+  <h1>1日10分 PDCAチェックシート</h1>
+  <p>毎日の数字を入力するだけ。前日比が自動計算されます。</p>
+</div>
+
+<div class="container">
+
+  <div class="intro-box">
+    ⏱️ このシートは毎日のルーティンとして使います。「Plan→Do→Check→Act」の順に入力するだけで、10分以内で1日の振り返りが完了します。ブラウザのLocalStorageに自動保存されます。
+  </div>
+
+  <!-- 日付選択 -->
+  <div class="date-header">
+    <label for="sheetDate">📅 記録日：</label>
+    <input type="date" id="sheetDate">
+  </div>
+
+  <!-- タイマー -->
+  <div class="timer-section">
+    <h2>⏱️ 10分タイマー</h2>
+    <div class="timer-display" id="timerDisplay">10:00</div>
+    <div class="timer-buttons">
+      <button id="startBtn" onclick="toggleTimer()">▶ スタート</button>
+      <button id="resetBtn" onclick="resetTimer()">↺ リセット</button>
+    </div>
+  </div>
+
+  <!-- PLAN -->
+  <div class="sheet-card">
+    <div class="sheet-card-header plan">
+      <span class="step-badge">PLAN</span> 今日の計画（朝2分）
+    </div>
+    <div class="sheet-card-body">
+      <div class="field-row">
+        <div class="field-label">今日の投稿目標数</div>
+        <input class="field-input" type="number" id="planPostCount" placeholder="例：3" min="0">
+      </div>
+      <div class="field-row">
+        <div class="field-label">今日のメインジャンル</div>
+        <input class="field-input" type="text" id="planGenre" placeholder="例：キッチン用品、ファッション">
+      </div>
+      <div class="field-row">
+        <div class="field-label">今日の注目商品</div>
+        <input class="field-input" type="text" id="planProduct" placeholder="例：〇〇シリーズの新作">
+      </div>
+      <div class="field-row">
+        <div class="field-label">今日試すこと</div>
+        <textarea class="field-input" id="planTry" rows="2" placeholder="例：書き出しを問いかけ形式にしてみる"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- DO -->
+  <div class="sheet-card">
+    <div class="sheet-card-header do">
+      <span class="step-badge">DO</span> 今日の実績（夜3分）
+    </div>
+    <div class="sheet-card-body">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>指標</th>
+            <th>昨日</th>
+            <th>今日</th>
+            <th>前日比</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>投稿数（本）</td>
+            <td><input type="number" id="yPost" placeholder="0" oninput="calcDiff('yPost','tPost','dPost')"></td>
+            <td><input type="number" id="tPost" placeholder="0" oninput="calcDiff('yPost','tPost','dPost')"></td>
+            <td class="diff-cell" id="dPost">—</td>
+          </tr>
+          <tr>
+            <td>クリック数（回）</td>
+            <td><input type="number" id="yClick" placeholder="0" oninput="calcDiff('yClick','tClick','dClick')"></td>
+            <td><input type="number" id="tClick" placeholder="0" oninput="calcDiff('yClick','tClick','dClick')"></td>
+            <td class="diff-cell" id="dClick">—</td>
+          </tr>
+          <tr>
+            <td>収益（円）</td>
+            <td><input type="number" id="yRevenue" placeholder="0" oninput="calcDiff('yRevenue','tRevenue','dRevenue')"></td>
+            <td><input type="number" id="tRevenue" placeholder="0" oninput="calcDiff('yRevenue','tRevenue','dRevenue')"></td>
+            <td class="diff-cell" id="dRevenue">—</td>
+          </tr>
+          <tr>
+            <td>フォロワー数（人）</td>
+            <td><input type="number" id="yFollow" placeholder="0" oninput="calcDiff('yFollow','tFollow','dFollow')"></td>
+            <td><input type="number" id="tFollow" placeholder="0" oninput="calcDiff('yFollow','tFollow','dFollow')"></td>
+            <td class="diff-cell" id="dFollow">—</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="field-row" style="margin-top:16px;">
+        <div class="field-label">最もクリックされた投稿</div>
+        <input class="field-input" type="text" id="bestPost" placeholder="例：〇〇の商品名">
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECK -->
+  <div class="sheet-card">
+    <div class="sheet-card-header check">
+      <span class="step-badge">CHECK</span> 今日の振り返り（夜3分）
+    </div>
+    <div class="sheet-card-body">
+      <ul class="checklist" id="checkList">
+        <li>
+          <input type="checkbox" id="ck1">
+          <label for="ck1">計画した投稿数を達成できた</label>
+        </li>
+        <li>
+          <input type="checkbox" id="ck2">
+          <label for="ck2">クリック数が昨日より増えた</label>
+        </li>
+        <li>
+          <input type="checkbox" id="ck3">
+          <label for="ck3">試みたことに対する結果を確認できた</label>
+        </li>
+        <li>
+          <input type="checkbox" id="ck4">
+          <label for="ck4">キャプションの質に満足できた</label>
+        </li>
+        <li>
+          <input type="checkbox" id="ck5">
+          <label for="ck5">季節・トレンドに合った商品を扱えた</label>
+        </li>
+      </ul>
+      <div class="field-row" style="margin-top:14px;">
+        <div class="field-label">うまくいったこと</div>
+        <textarea class="field-input" id="checkGood" rows="2" placeholder="例：問いかけ書き出しで3件クリックされた"></textarea>
+      </div>
+      <div class="field-row">
+        <div class="field-label">うまくいかなかったこと</div>
+        <textarea class="field-input" id="checkBad" rows="2" placeholder="例：ハッシュタグが多すぎてごちゃついた"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACT -->
+  <div class="sheet-card">
+    <div class="sheet-card-header act">
+      <span class="step-badge">ACT</span> 明日へのアクション（夜2分）
+    </div>
+    <div class="sheet-card-body">
+      <p style="font-size:13px;color:#888;margin-bottom:12px;">明日に向けた改善・継続アクションを最大3つ書きましょう。</p>
+      <ul class="action-input-list">
+        <li><input type="text" id="act1" placeholder="例：書き出しを「あなたも〜？」の共感型にする"></li>
+        <li><input type="text" id="act2" placeholder="例：ハッシュタグは7個以内に絞る"></li>
+        <li><input type="text" id="act3" placeholder="例：商品画像は明るい背景のものを選ぶ"></li>
+      </ul>
+      <div class="field-row" style="margin-top:8px;">
+        <div class="field-label">明日の投稿目標数</div>
+        <input class="field-input" type="number" id="nextPlan" placeholder="例：3" min="0">
+      </div>
+    </div>
+  </div>
+
+  <!-- 保存ボタン -->
+  <div class="save-area">
+    <button class="btn-save" onclick="saveData()">💾 本日のデータを保存</button>
+    <button class="btn-clear" onclick="clearData()">🗑️ クリア</button>
+    <span class="save-msg" id="saveMsg">✅ 保存しました！</span>
+  </div>
+
+</div>
+
+<footer>特典2：1日10分PDCAチェックシート ／ {ブランド名}</footer>
+
+<script>
+  // 日付初期値
+  const dateInput = document.getElementById('sheetDate');
+  dateInput.value = new Date().toISOString().slice(0, 10);
+  dateInput.addEventListener('change', loadData);
+
+  // タイマー
+  let timerSeconds = 600;
+  let timerRunning = false;
+  let timerInterval = null;
+  function toggleTimer() {
+    if (timerRunning) {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      document.getElementById('startBtn').textContent = '▶ スタート';
+    } else {
+      timerRunning = true;
+      document.getElementById('startBtn').textContent = '⏸ 一時停止';
+      timerInterval = setInterval(() => {
+        timerSeconds--;
+        if (timerSeconds <= 0) {
+          timerSeconds = 0;
+          clearInterval(timerInterval);
+          timerRunning = false;
+          document.getElementById('startBtn').textContent = '▶ スタート';
+          document.getElementById('timerDisplay').style.color = '#e74c3c';
+          alert('⏰ 10分経過しました！');
+        }
+        updateTimerDisplay();
+      }, 1000);
+    }
+  }
+  function resetTimer() {
+    clearInterval(timerInterval);
+    timerRunning = false;
+    timerSeconds = 600;
+    document.getElementById('startBtn').textContent = '▶ スタート';
+    document.getElementById('timerDisplay').style.color = '#134e5e';
+    updateTimerDisplay();
+  }
+  function updateTimerDisplay() {
+    const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+    const s = String(timerSeconds % 60).padStart(2, '0');
+    document.getElementById('timerDisplay').textContent = m + ':' + s;
+  }
+
+  // 前日比計算
+  function calcDiff(yId, tId, dId) {
+    const y = parseFloat(document.getElementById(yId).value);
+    const t = parseFloat(document.getElementById(tId).value);
+    const cell = document.getElementById(dId);
+    if (isNaN(y) || isNaN(t)) { cell.textContent = '—'; cell.className = 'diff-cell'; return; }
+    const diff = t - y;
+    cell.textContent = (diff > 0 ? '+' : '') + diff;
+    cell.className = 'diff-cell ' + (diff > 0 ? 'diff-plus' : diff < 0 ? 'diff-minus' : 'diff-zero');
+  }
+
+  // チェックボックス done クラス
+  document.querySelectorAll('.checklist input[type=checkbox]').forEach(cb => {
+    cb.addEventListener('change', () => {
+      cb.closest('li').classList.toggle('done', cb.checked);
+    });
+  });
+
+  // 保存
+  const FIELDS = ['planPostCount','planGenre','planProduct','planTry',
+    'yPost','tPost','yClick','tClick','yRevenue','tRevenue','yFollow','tFollow',
+    'bestPost','checkGood','checkBad','act1','act2','act3','nextPlan'];
+  const CHECKS = ['ck1','ck2','ck3','ck4','ck5'];
+
+  function getKey() { return 'pdca_' + document.getElementById('sheetDate').value; }
+
+  function saveData() {
+    const data = {};
+    FIELDS.forEach(id => { data[id] = document.getElementById(id).value; });
+    CHECKS.forEach(id => { data[id] = document.getElementById(id).checked; });
+    localStorage.setItem(getKey(), JSON.stringify(data));
+    const msg = document.getElementById('saveMsg');
+    msg.style.display = 'inline';
+    setTimeout(() => { msg.style.display = 'none'; }, 2500);
+  }
+
+  function loadData() {
+    const raw = localStorage.getItem(getKey());
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    FIELDS.forEach(id => { if (data[id] !== undefined) document.getElementById(id).value = data[id]; });
+    CHECKS.forEach(id => {
+      if (data[id] !== undefined) {
+        document.getElementById(id).checked = data[id];
+        document.getElementById(id).closest('li').classList.toggle('done', data[id]);
+      }
+    });
+    ['Post','Click','Revenue','Follow'].forEach(k => calcDiff('y'+k,'t'+k,'d'+k));
+  }
+
+  function clearData() {
+    if (!confirm('入力内容をクリアしますか？')) return;
+    FIELDS.forEach(id => { document.getElementById(id).value = ''; });
+    CHECKS.forEach(id => {
+      document.getElementById(id).checked = false;
+      document.getElementById(id).closest('li').classList.remove('done');
+    });
+    ['Post','Click','Revenue','Follow'].forEach(k => {
+      document.getElementById('d'+k).textContent = '—';
+      document.getElementById('d'+k).className = 'diff-cell';
+    });
+  }
+
+  loadData();
+</script>
+
+</body>
+</html>
